@@ -35,11 +35,11 @@
         <li><strong>Dans votre navigateur</strong> (stockage local, "localStorage") :
           l'identifiant anonyme mentionné ci-dessus, propre à cet appareil et ce
           navigateur.</li>
-        <li><strong>Dans une base de données MariaDB</strong> (hébergement cloud
-          du projet — Suisse ) :
-          l'identifiant anonyme et le choix de vote, ainsi que le code et le
-          statut de la session.</li>
-        <li>L'application et son serveur Node.js sont hébergés sur l'infrastructure du projet (Suisse), accessible via le nom de domaine vote.gymnase-etoy.ch.</li>
+        <li><strong>Dans une base de données Cloudflare D1 et des Durable Objects</strong>
+          (infrastructure Cloudflare Workers) :
+          l'identifiant anonyme, le choix de vote, ainsi que le code, le statut
+          et l'historique temporaire de la session.</li>
+        <li>L'application est hébergée sur <strong>Cloudflare Workers</strong>, accessible via le nom de domaine vote.gymnase-etoy.ch.</li>
       </ul>
     </div>
 

@@ -13,3 +13,7 @@ npm-debug.log*
 INSTALL_LOCAL.md
 start-db.sh
 .agents/*
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars

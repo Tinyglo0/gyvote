@@ -38,7 +38,7 @@ if (code) {
 }
 const hostSecret = urlSecret || storedSecret;
 const app = document.getElementById("app");
-const socket = getSocket();
+const socket = (code && hostSecret) ? getSocket(code) : null;
 
 let session = null;
 let counts = { pour: 0, contre: 0, abstention: 0 };
@@ -771,15 +771,26 @@ function attachSocketListeners() {
 // Rejoint le dashboard : appelé à la connexion initiale ET à chaque
 // reconnexion socket (coupure Wi-Fi/4G), pour ne jamais rester bloqué
 // sur un état obsolète après une coupure.
+function renderInvalidLinkCard(message) {
+  const card = document.createElement("div");
+  card.className = "card center hint";
+  card.append(message + " ");
+  const link = document.createElement("a");
+  link.href = "index.html";
+  link.textContent = "Démarrer une nouvelle session";
+  card.appendChild(link);
+  app.replaceChildren(card);
+}
+
 function joinSession() {
-  if (!code || !hostSecret) {
-    app.innerHTML = `<div class="card center hint">Lien invalide. <a href="index.html">Démarrer une nouvelle session</a></div>`;
+  if (!code || !hostSecret || !socket) {
+    renderInvalidLinkCard("Lien invalide.");
     return;
   }
   socket.emit("join-as-host", { code, hostSecret }, (res) => {
     if (!res.ok) {
       if (!session) {
-        app.innerHTML = `<div class="card center hint">Lien invalide ou expiré. <a href="index.html">Démarrer une nouvelle session</a></div>`;
+        renderInvalidLinkCard("Lien invalide ou expiré.");
       }
       return;
     }
@@ -819,8 +830,12 @@ function joinSession() {
   });
 }
 
-attachSocketListeners();
-socket.on("connect", joinSession);
+if (socket) {
+  attachSocketListeners();
+  socket.on("connect", joinSession);
+} else {
+  joinSession();
+}
 
 let isTypstInitialized = false;
 
@@ -858,7 +873,7 @@ async function downloadPdf() {
 
     const fetchTypstFile = async (path) => {
       const res = await fetch(path);
-      if (!res.ok) throw new Error(`Impossible de charger ${path} (Avez-vous redémarré le serveur Node ?)`);
+      if (!res.ok) throw new Error(`Impossible de charger ${path}`);
       return res.text();
     };
 

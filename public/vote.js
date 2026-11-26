@@ -1,6 +1,6 @@
 const code = getSessionCodeFromLocation();
 const app = document.getElementById("app");
-const socket = getSocket();
+const socket = code ? getSocket(code) : null;
 
 let session = null;
 let hasVoted = false;
@@ -216,8 +216,11 @@ function attachSocketListeners() {
 // reconnexion socket (coupure Wi-Fi/4G), pour ne jamais rester bloqué
 // sur un état obsolète après une coupure.
 function joinSession() {
-  if (!code) {
-    app.innerHTML = `<div class="card center hint">Aucun code de session fourni.</div>`;
+  if (!code || !socket) {
+    const card = document.createElement("div");
+    card.className = "card center hint";
+    card.textContent = "Aucun code de session fourni.";
+    app.replaceChildren(card);
     return;
   }
   socket.emit("join-as-voter", { code, voterId }, (res) => {
@@ -274,5 +277,9 @@ function joinSession() {
   });
 }
 
-attachSocketListeners();
-socket.on("connect", joinSession);
+if (socket) {
+  attachSocketListeners();
+  socket.on("connect", joinSession);
+} else {
+  joinSession();
+}

@@ -1,59 +1,54 @@
 # vote-cdm - Application de Vote en Temps Réel
-vote-cdm est une application web légère de vote interactif et en temps réel, conçue pour animer des séances, assemblées ou réunions. 
-Elle offre une interface d'administration pour piloter les votes et une interface simple pour les participants.
 
+`vote-cdm` est une application web légère de vote interactif et en temps réel, conçue pour animer des séances, assemblées ou réunions.
+Elle offre une interface d'administration pour piloter les votes (avec export PDF généré côté client via Typst WASM) et une interface simple pour les participants.
 
-## Installation
+L'application fonctionne sur **Cloudflare Workers**, avec **Cloudflare D1** (SQLite) pour la persistance des sessions/votes/historiques et un **Durable Object** par session (API WebSocket Hibernation + SQLite embarqué) pour le temps réel.
+
+---
+
+## Développement local
+
+Prérequis : Node.js v20+ et `wrangler` (installé globalement ou via `npx wrangler`).
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE votecdm CHARACTER SET utf8mb4;"
-mysql -u root -p votecdm < sql/schema.sql
-cp .env.example .env   # renseigner les id MariaDB
-npm install
+# 1. Appliquer la migration D1 en local
+npm run db:migrate:local
+
+# 2. Démarrer le serveur de développement local (Worker + D1 + Durable Object + Assets)
+npm run dev
 ```
 
-### Le fichier `.env` doit être déployé à la main
+L'application est ensuite accessible sur `http://localhost:8787`.
 
-Le fichier `.env` (avec les identifiants MariaDB remplis) doit être physiquement présent sur le VPS, dans le même dossier que `server.js`, avant de lancer `pm2 start ecosystem.config.js`. 
-Ne pas oublier de le créer ou le copier à la main sur le serveur, séparément du reste du code.
+---
 
+## Création de la base D1 et déploiement sur Cloudflare
 
-## Lancement en production
+1. **Créer la base de données D1 sur votre compte Cloudflare** :
+   ```bash
+   wrangler d1 create vote-cdm
+   ```
+2. **Renseigner le `database_id`** retourné par la commande dans [`wrangler.jsonc`](wrangler.jsonc) à la place de `00000000-0000-0000-0000-000000000000`.
+3. **Appliquer la migration sur la base distante** :
+   ```bash
+   npm run db:migrate:remote
+   ```
+4. **Déployer le Worker et ses assets statiques** :
+   ```bash
+   npm run deploy
+   ```
 
-Ne pas lancer avec `npm start` en direct pour un événement public : on utilisera le superviseur PM2 qui redémarre le process automatiquement en cas de crash.
+> **Note sur l'expiration des sessions** : chaque session est automatiquement supprimée **48 heures** après sa création via l'alarme du Durable Object (`alarm()`), complétée par un Cron Trigger horaire (`0 * * * *`) en filet de sécurité.
 
-**Avec PM2 (gestionnaire de process Node.js)**  :
-```bash
-# 1. Installer PM2 
-npm install -g pm2
-# 2. Dans le dossier du projet :
-npm install
-# 3. Démarrer l'appli via PM2
-pm2 start ecosystem.config.js
-# 4. Faire en sorte que PM2 redémarre vote-cdm automatiquement si le VPS reboote
-pm2 startup
-# (cette commande affiche une ligne à copier-coller et exécuter avec sudo —
-#  enregistre PM2 comme service système au démarrage)
-pm2 save
-```
-
-
-### Piloter au quotidien pendant l'événement
-
-- `pm2 logs vote-cdm` — suivre les logs en direct
-- `pm2 status` — voir si le process tourne, depuis combien de temps, combien de fois il a redémarré
-- `pm2 restart vote-cdm` — redémarrage manuel si besoin (par exemple après avoir modifié le `.env`)
-- `pm2 monit` — vue en direct de la CPU/RAM consommée
-
-
+---
 
 ## Structure
 
-- `server.js` — Express (sert `public/`) + Socket.io + route `/CODE`
-- `db.js` — pool MariaDB
-- `sockets/handlers.js` — logique métier : créer/rejoindre/voter/piloter une session
-- `sql/schema.sql` — tables `sessions` et `votes`
-- `public/` — `index/host/vote.html`, `app.js`, `style.css`, `vendor/qrcode.min.js`
-- `ecosystem.config.js` — supervision du process
-
-
+- `wrangler.jsonc` — configuration Cloudflare Workers, Static Assets, D1, Durable Objects et Cron
+- `migrations/0001_init.sql` — schéma D1 (`sessions`, `votes`, `history`)
+- `src/worker.js` — point d'entrée Worker (`/api/*`, `/ws/:code`, route courte `/:code`, `scheduled`)
+- `src/session-do.js` — `SessionDurableObject` (WebSocket Hibernation, présence, verrouillage, alarme 48h)
+- `src/db.js` — requêtes préparées D1 et transactions `db.batch`
+- `src/security.js` — en-têtes HTTP, Fetch Metadata, validation `Origin` WebSocket, `timingSafeEqual`
+- `public/` — `index/host/vote.html`, `app.js` (`VoteSocket`), `style.css`, `_headers`, `vendor/qrcode.min.js`, `typ/` (templates Typst)
