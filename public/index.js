@@ -49,7 +49,7 @@ document.getElementById("joinBtn").addEventListener("click", async () => {
   const code = document.getElementById("joinCode").value.trim().toUpperCase();
   joinErr.style.display = "none";
   if (!code) {
-    joinErr.textContent = "Saisis d'abord un code de session.";
+    joinErr.textContent = "Saisissez d'abord un code de session";
     joinErr.style.display = "block";
     return;
   }
@@ -66,7 +66,7 @@ document.getElementById("joinBtn").addEventListener("click", async () => {
     const res = await response.json();
     joinBtn.disabled = false;
     if (res && !res.ok) {
-      joinErr.textContent = res.error || "Session introuvable.";
+      joinErr.textContent = res.error || "Session introuvable";
       joinErr.style.display = "block";
       return;
     }
@@ -77,7 +77,7 @@ document.getElementById("joinBtn").addEventListener("click", async () => {
       window.location.href = voteUrlForCode(code);
       return;
     }
-    joinErr.textContent = "Impossible de vérifier la session.";
+    joinErr.textContent = "Impossible de vérifier la session";
     joinErr.style.display = "block";
   } finally {
     cleanup();

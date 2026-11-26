@@ -138,7 +138,7 @@ function updateSidePanelLockState() {
 
   if (session.is_locked) {
     if (sideBtn) sideBtn.classList.add("locked");
-    if (sideIcon) sideIcon.innerHTML = `<svg class="lucide lucide-unlock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+    if (sideIcon) sideIcon.innerHTML = `<svg class="lucide lucide-unlock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
     if (sideLabel) sideLabel.textContent = "Déverrouiller la session";
     if (sideHint) sideHint.textContent = "La session est verrouillée : aucun nouveau visiteur ne peut rejoindre avec le code.";
 
@@ -146,11 +146,11 @@ function updateSidePanelLockState() {
       headerBtn.classList.add("locked");
       headerBtn.title = "Session verrouillée (les nouvelles personnes ne peuvent pas rejoindre — cliquer pour déverrouiller)";
     }
-    if (headerIcon) headerIcon.innerHTML = `<svg class="lucide lucide-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    if (headerIcon) headerIcon.innerHTML = `<svg class="lucide lucide-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
     if (headerLabel) headerLabel.textContent = "Verrouillée";
   } else {
     if (sideBtn) sideBtn.classList.remove("locked");
-    if (sideIcon) sideIcon.innerHTML = `<svg class="lucide lucide-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    if (sideIcon) sideIcon.innerHTML = `<svg class="lucide lucide-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
     if (sideLabel) sideLabel.textContent = "Verrouiller la session";
     if (sideHint) sideHint.textContent = "Empêche de nouveaux visiteurs de rejoindre avec le code.";
 
@@ -158,7 +158,7 @@ function updateSidePanelLockState() {
       headerBtn.classList.remove("locked");
       headerBtn.title = "Verrouiller la session (empêche de nouvelles personnes de la rejoindre)";
     }
-    if (headerIcon) headerIcon.innerHTML = `<svg class="lucide lucide-unlock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+    if (headerIcon) headerIcon.innerHTML = `<svg class="lucide lucide-unlock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
     if (headerLabel) headerLabel.textContent = "Ouverte";
   }
 }
@@ -192,8 +192,8 @@ function ensureShell(url) {
 
   app.innerHTML = `
     <button class="panel-toggle-btn" id="openPanelBtn" title="Infos Session" aria-label="Infos Session">
-      <svg class="lucide lucide-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-      <span class="panel-toggle-label">Infos Session</span>
+      <svg class="lucide lucide-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <span class="panel-toggle-label">Infos session</span>
     </button>
 
     <button class="header-lock-btn" id="headerLockBtn" title="Verrouiller la session (empêche de nouvelles personnes de la rejoindre)" aria-label="Verrouillage session">
@@ -202,36 +202,36 @@ function ensureShell(url) {
     </button>
 
     <div class="side-panel ${isDrawerOpen ? 'open' : ''}" id="sidePanel">
-      <button class="panel-close-btn" id="closePanelBtn" aria-label="Fermer"><svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <button class="panel-close-btn" id="closePanelBtn" aria-label="Fermer"><svg class="lucide lucide-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <h3 style="margin-bottom: 16px; color: var(--navy-2); text-align: center;">Rejoindre</h3>
-      <div class="code-display" style="padding: 0 0 10px 0;">${session.code}</div>
+      <div class="code-display" style="padding: 0 0 12px 0;">${session.code}</div>
       <div class="qrcode-wrap" id="qrClickable" title="Agrandir le QR code" style="cursor: zoom-in;"><div id="qrcode"></div></div>
       <div class="url-copy-row" id="copyUrlBtn" title="Cliquer pour copier le lien" role="button" tabindex="0">
         <span class="url-copy-text">${url}</span>
         <span class="url-copy-action" id="copyIconWrap">
-          <svg class="lucide lucide-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="lucide lucide-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         </span>
       </div>
-      <div class="copy-badge" id="copyBadge">Copié !</div>
+      <div class="copy-badge" id="copyBadge">Copié</div>
       <p class="hint">Les participants scannent ce QR code ou saisissent le code sur ${window.location.origin}</p>
 
       <div style="border-top: 1px solid var(--rule); margin: 20px 0 16px; padding-top: 16px; width: 100%;">
-        <h4 style="margin: 0 0 10px 0; color: var(--navy-2); text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">Co-organisation</h4>
-        <button id="copyHostUrlBtn" class="secondary" style="width: 100%; font-size: 13px; padding: 9px 12px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-          <svg class="lucide lucide-key" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3"/></svg>
+        <h4 style="margin: 0 0 8px 0; color: var(--navy-2); text-align: center; font-size: 13px; font-weight: 600;">Co-organisation</h4>
+        <button id="copyHostUrlBtn" class="secondary" style="width: 100%; font-size: 13px; padding: 8px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <svg class="lucide lucide-key" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3"/></svg>
           <span id="copyHostBtnLabel">Copier le lien organisateur</span>
         </button>
-        <div class="copy-badge" id="copyHostBadge">Lien organisateur copié !</div>
-        <p class="hint" style="font-size: 11px; margin: 0; text-align: center; line-height: 1.4;">Donne le contrôle complet de la séance. Ne pas projeter ce lien.</p>
+        <div class="copy-badge" id="copyHostBadge">Lien organisateur copié</div>
+        <p class="hint" style="font-size: 12px; margin: 0; text-align: center; line-height: 1.4;">Donne le contrôle complet de la séance. Ne pas projeter ce lien.</p>
       </div>
 
       <div style="border-top: 1px solid var(--rule); margin: 20px 0 16px; padding-top: 16px; width: 100%;">
-        <h4 style="margin: 0 0 10px 0; color: var(--navy-2); text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">Accès séance</h4>
-        <button id="sidePanelLockBtn" class="secondary" style="width: 100%; font-size: 13px; padding: 9px 12px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <h4 style="margin: 0 0 8px 0; color: var(--navy-2); text-align: center; font-size: 13px; font-weight: 600;">Accès séance</h4>
+        <button id="sidePanelLockBtn" class="secondary" style="width: 100%; font-size: 13px; padding: 8px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;">
           <span id="sidePanelLockIcon"></span>
           <span id="sidePanelLockLabel">Verrouiller la session</span>
         </button>
-        <p id="sidePanelLockHint" class="hint" style="font-size: 11px; margin: 0; text-align: center; line-height: 1.4;">Empêche de nouveaux visiteurs de rejoindre avec le code.</p>
+        <p id="sidePanelLockHint" class="hint" style="font-size: 12px; margin: 0; text-align: center; line-height: 1.4;">Empêche de nouveaux visiteurs de rejoindre avec le code.</p>
       </div>
     </div>
 
@@ -241,7 +241,7 @@ function ensureShell(url) {
 
     <div id="qrModal" class="modal-overlay" style="display: ${isQrModalOpen ? 'flex' : 'none'};">
       <div class="modal-content">
-        <span class="modal-close" id="qrModalClose" title="Fermer"><svg class="lucide lucide-x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        <span class="modal-close" id="qrModalClose" title="Fermer"><svg class="lucide lucide-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
         <div class="code-display" style="font-size: 54px; margin-bottom: 20px;">${session.code}</div>
         <div id="qrcode-large"></div>
         <div class="url-copy-text" style="font-size: 18px; margin-top: 20px;">${url}</div>
@@ -250,7 +250,7 @@ function ensureShell(url) {
 
     <div id="presModal" class="modal-overlay" style="display: ${isPresModalOpen ? 'flex' : 'none'};">
       <div class="modal-content pres-modal-content">
-        <span class="modal-close" id="presModalClose" title="Fermer (Échap)"><svg class="lucide lucide-x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        <span class="modal-close" id="presModalClose" title="Fermer (Échap)"><svg class="lucide lucide-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
         <div id="presModalBody"></div>
       </div>
     </div>
@@ -266,8 +266,8 @@ function ensureShell(url) {
   const copyBtn = document.getElementById("copyUrlBtn");
   const copyIconWrap = document.getElementById("copyIconWrap");
   const copyBadge = document.getElementById("copyBadge");
-  const copyIconSvg = `<svg class="lucide lucide-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
-  const checkIconSvg = `<svg class="lucide lucide-check" style="color:var(--pour);" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const copyIconSvg = `<svg class="lucide lucide-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+  const checkIconSvg = `<svg class="lucide lucide-check" style="color:var(--pour);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
   if (copyBtn) {
     const triggerCopy = async () => {
@@ -298,7 +298,7 @@ function ensureShell(url) {
       const ok = await copyToClipboard(hostUrl);
       if (ok) {
         if (copyHostBadge) copyHostBadge.classList.add("visible");
-        if (copyHostBtnLabel) copyHostBtnLabel.textContent = "Copié !";
+        if (copyHostBtnLabel) copyHostBtnLabel.textContent = "Copié";
         setTimeout(() => {
           if (copyHostBadge) copyHostBadge.classList.remove("visible");
           if (copyHostBtnLabel) copyHostBtnLabel.textContent = "Copier le lien organisateur";
@@ -422,7 +422,7 @@ function updatePresModalContent() {
     `;
   } else {
     body.innerHTML = `
-      <div class="eyebrow" style="margin-bottom:14px;">Participation</div>
+      <div class="eyebrow" style="margin-bottom:12px;">Participation</div>
       <div class="turnout" style="font-size:28px; margin: 24px 0 16px; font-weight:600;">
         ${total} vote${total > 1 ? "s" : ""} enregistré${total > 1 ? "s" : ""}
       </div>
@@ -467,24 +467,24 @@ function render() {
     lowerContent = `
     <div class="card center">
       <button type="button" class="card-icon-btn" id="openPresModalBtn" title="Agrandir en mode présentation (premier plan)" aria-label="Agrandir">
-        <svg class="lucide lucide-maximize-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+        <svg class="lucide lucide-maximize-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
       </button>
       <div class="eyebrow" style="margin-bottom:8px;">Participation</div>
-      <div class="turnout" style="font-size:18px; margin: 10px 0 6px;">${total} vote${total > 1 ? "s" : ""} enregistré${total > 1 ? "s" : ""}</div>
+      <div class="turnout" style="font-size:18px; margin: 12px 0 8px;">${total} vote${total > 1 ? "s" : ""} enregistré${total > 1 ? "s" : ""}</div>
     </div>
     `;
   } else {
     const onlineHtml = `<div class="turnout" style="margin-bottom:8px;">${onlineCount} connexion${onlineCount > 1 ? "s" : ""} en ce moment</div>`;
     lowerContent = `
     <div class="card">
-      <div class="eyebrow center" style="display:block; margin-bottom:6px;">Dépouillement en direct</div>
+      <div class="eyebrow center" style="display:block; margin-bottom:8px;">Dépouillement en direct</div>
       ${onlineHtml}
       <div class="tally">
         ${tallyRow("Pour", "pour", counts.pour, total)}
         ${tallyRow("Contre", "contre", counts.contre, total)}
         ${tallyRow("Abstention", "abst", counts.abstention, total)}
       </div>
-      <div class="turnout" style="margin-top:14px;">${total} vote${total > 1 ? "s" : ""} enregistré${total > 1 ? "s" : ""}</div>
+      <div class="turnout" style="margin-top:12px;">${total} vote${total > 1 ? "s" : ""} enregistré${total > 1 ? "s" : ""}</div>
     </div>
     `;
   }
@@ -519,7 +519,7 @@ function render() {
         <button id="downloadPdfBtn" class="secondary">Télécharger les résultats</button>
         <button id="closeBtn" class="danger">Clôture de session</button>
       </div>
-      <p class="hint" style="margin-top:10px;">Ferme définitivement cette session et supprime tous ses votes de la base de données. Action irréversible.</p>
+      <p class="hint" style="margin-top:12px;">Ferme définitivement cette session et supprime tous ses votes de la base de données. Action irréversible.</p>
     </div>
   `;
 
@@ -563,7 +563,7 @@ function buildResultCard(counts, total, isPresentation, onlineCount) {
   const onlineHtml = !isPresentation ? `<div class="turnout" style="margin-bottom:8px;">${onlineCount} connexion${onlineCount > 1 ? "s" : ""} en ce moment</div>` : "";
   const expandBtn = isPresentation ? `
     <button type="button" class="card-icon-btn" id="openPresModalBtn" title="Agrandir en mode présentation (premier plan)" aria-label="Agrandir">
-      <svg class="lucide lucide-maximize-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+      <svg class="lucide lucide-maximize-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
     </button>
   ` : "";
 

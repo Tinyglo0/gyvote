@@ -51,12 +51,12 @@ function render() {
   }
 
   if (hasVoted && session.status !== "results") {
-    app.innerHTML = `<div class="card center">${itemBadge}${isVotingMode ? timerMarkup() : ""}<div class="locked-msg"><svg class="lucide lucide-check" style="vertical-align: -3px; color: var(--pour); margin-right: 6px;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Votre vote a été enregistré.<br><span class="hint">${isVotingMode ? "En attente de la clôture du vote." : "Les votes sont clos."}</span></div></div>`;
+    app.innerHTML = `<div class="card center">${itemBadge}${isVotingMode ? timerMarkup() : ""}<div class="locked-msg"><svg class="lucide lucide-check" style="vertical-align: -3px; color: var(--pour); margin-right: 8px;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Votre vote a été enregistré<br><span class="hint">${isVotingMode ? "En attente de la clôture du vote" : "Les votes sont clos"}</span></div></div>`;
     return;
   }
 
   const banner = session.status === "stopped" ? `<div class="status-banner stopped">Vote clos</div>` : `<div class="status-banner">${statusLabel(session.status)}</div>`;
-  app.innerHTML = `<div class="card center">${itemBadge}${banner}<p class="locked-msg" style="margin-top:0;">${session.status === "stopped" ? "Les votes sont clos." : "En attente du début du vote…"}</p></div>`;
+  app.innerHTML = `<div class="card center">${itemBadge}${banner}<p class="locked-msg" style="margin-top:0;">${session.status === "stopped" ? "Les votes sont clos" : "En attente du début du vote…"}</p></div>`;
 }
 
 function timerMarkup() {
@@ -219,7 +219,7 @@ function joinSession() {
   if (!code || !socket) {
     const card = document.createElement("div");
     card.className = "card center hint";
-    card.textContent = "Aucun code de session fourni.";
+    card.textContent = "Aucun code de session fourni";
     app.replaceChildren(card);
     return;
   }
